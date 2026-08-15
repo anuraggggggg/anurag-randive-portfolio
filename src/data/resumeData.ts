@@ -48,7 +48,7 @@ export const DEVELOPER_INFO = {
   email: 'anuragashalatarandive@gmail.com',
   phone: '9768603195',
   github: 'https://github.com/anuraggggggg',
-  bio: 'Flutter Developer based in Mumbai with professional experience building, refactoring, and optimizing production-ready mobile applications. Passionate about clean architecture, responsive UI, reactive state management (GetX, Provider), and seamless REST API integration.',
+  bio: 'Flutter Developer based in Mumbai with professional experience building, refactoring, and optimizing production-ready mobile applications. Passionate about clean architecture, responsive UI, reactive state management (GetX, Provider, BLoC), and seamless REST API integration.',
   headline: 'Building fast, scalable mobile experiences with Flutter.',
   subheadline: 'Flutter Developer based in Mumbai, India with professional experience architecting real-world mobile applications across astrology, booking, healthcare, quality control, and workforce management.',
   snapshot: {
@@ -56,7 +56,7 @@ export const DEVELOPER_INFO = {
     location: 'Mumbai, India',
     primaryFramework: 'Flutter',
     language: 'Dart',
-    stateManagement: 'GetX, Provider',
+    stateManagement: 'GetX, Provider, BLoC',
     focus: 'Production Mobile Apps',
   }
 };
@@ -263,6 +263,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'State Management',
     iconName: 'Cpu',
     skills: [
+      { name: 'BLoC / flutter_bloc', description: 'Predictable state management & event-driven architecture pattern', tag: 'Architecture' },
       { name: 'GetX', description: 'Reactive state management, route management & dependency injection', tag: 'Primary' },
       { name: 'Provider', description: 'Scalable state management & dependency injection container', tag: 'Primary' }
     ]

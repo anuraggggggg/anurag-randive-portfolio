@@ -15,6 +15,7 @@ export const TechOrbit: React.FC = () => {
 
   const techNodes: TechNode[] = [
     { id: 'dart', name: 'Dart', category: 'Language', description: 'Strongly typed client language optimized for multi-platform UI', icon: Code2, color: 'text-blue-400 border-blue-500/40 bg-blue-500/10' },
+    { id: 'bloc', name: 'BLoC', category: 'State Management', description: 'Predictable state management & event-driven architecture pattern using flutter_bloc', icon: Layers, color: 'text-indigo-400 border-indigo-500/40 bg-indigo-500/10' },
     { id: 'getx', name: 'GetX', category: 'State Management', description: 'Reactive state management, route navigation & dependency injection', icon: Layers, color: 'text-cyan-400 border-cyan-500/40 bg-cyan-500/10' },
     { id: 'provider', name: 'Provider', category: 'State Management', description: 'Scalable state container & dependency injection framework', icon: Cpu, color: 'text-purple-400 border-purple-500/40 bg-purple-500/10' },
     { id: 'rest', name: 'REST APIs', category: 'Integration', description: 'Asynchronous HTTP networking, payload parsing & status polling', icon: Globe, color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' },

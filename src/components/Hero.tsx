@@ -48,13 +48,13 @@ export const Hero: React.FC = () => {
 
             {/* Subheadline / Intro */}
             <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              I'm <strong className="text-zinc-200 font-semibold">{DEVELOPER_INFO.name}</strong>, a dedicated Flutter Developer based in Mumbai, India. I specialize in architecting production-ready Android and iOS applications with reactive state management (<span className="text-cyan-400">GetX</span> & <span className="text-cyan-400">Provider</span>), robust REST APIs, real-time data synchronization, and maintainable clean code.
+              I'm <strong className="text-zinc-200 font-semibold">{DEVELOPER_INFO.name}</strong>, a dedicated Flutter Developer based in Mumbai, India. I specialize in architecting production-ready Android and iOS applications with reactive state management (<span className="text-cyan-400">GetX</span>, <span className="text-cyan-400">Provider</span> & <span className="text-cyan-400">BLoC</span>), robust REST APIs, real-time data synchronization, and maintainable clean code.
             </p>
 
             {/* Key Skill Highlights */}
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-mono text-zinc-400">
               <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">Flutter & Dart</span>
-              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">GetX & Provider</span>
+              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">GetX, Provider & BLoC</span>
               <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">REST APIs & Polling</span>
               <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">PDF & Payments</span>
             </div>

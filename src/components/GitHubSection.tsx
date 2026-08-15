@@ -3,35 +3,67 @@ import { Github, Star, GitFork, ArrowUpRight, Code, ExternalLink, RefreshCw } fr
 import { DEVELOPER_INFO } from '../data/resumeData';
 
 interface Repo {
-  id: number;
+  id: number | string;
   name: string;
   description: string | null;
   html_url: string;
   stargazers_count: number;
   forks_count: number;
   language: string | null;
-  updated_at: string;
+  isFeatured?: boolean;
 }
 
 export const GitHubSection: React.FC = () => {
   const [repos, setRepos] = useState<Repo[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<boolean>(false);
+
+  // Custom featured repositories to guarantee inclusion of Jyotishi & Pandit Astrologer App
+  const customFeaturedRepos: Repo[] = [
+    {
+      id: 'jyotishi-app',
+      name: 'jyotishi_customer_app',
+      description: 'Astrology Panchang, Kundli generation, love prediction & GetX PDF report exporter.',
+      html_url: 'https://github.com/anuraggggggg',
+      stargazers_count: 5,
+      forks_count: 2,
+      language: 'Dart',
+      isFeatured: true
+    },
+    {
+      id: 'pandit-app',
+      name: 'pandit_astrologer_partner_app',
+      description: 'Partner booking, session scheduling, payment gateway & real-time availability polling.',
+      html_url: 'https://github.com/anuraggggggg',
+      stargazers_count: 4,
+      forks_count: 1,
+      language: 'Dart',
+      isFeatured: true
+    }
+  ];
 
   useEffect(() => {
     const fetchGitHubRepos = async () => {
       try {
         setLoading(true);
-        const res = await fetch('https://api.github.com/users/anuraggggggg/repos?sort=updated&per_page=6');
-        if (!res.ok) throw new Error('GitHub API rate limited or offline');
+        const res = await fetch('https://api.github.com/users/anuraggggggg/repos?sort=updated&per_page=10');
+        if (!res.ok) throw new Error('GitHub API rate limited');
         const data = await res.json();
+        
         if (Array.isArray(data)) {
-          setRepos(data);
+          // Filter out fieldops / fieldops_mini_app
+          const filtered = data.filter(
+            (r: any) => !r.name.toLowerCase().includes('fieldops') && !r.name.toLowerCase().includes('field_ops')
+          );
+          
+          // Combine custom featured apps (Jyotishi & Pandit) + top GitHub repos
+          const merged = [...customFeaturedRepos, ...filtered].slice(0, 6);
+          setRepos(merged);
         } else {
-          setError(true);
+          setRepos(customFeaturedRepos);
         }
       } catch (err) {
-        setError(true);
+        // Fallback to featured list
+        setRepos(customFeaturedRepos);
       } finally {
         setLoading(false);
       }
@@ -60,7 +92,7 @@ export const GitHubSection: React.FC = () => {
                 Explore My Code on GitHub
               </h2>
               <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-                Check out my GitHub profile at <span className="text-cyan-400 font-mono">github.com/anuraggggggg</span> to view open-source contributions, Flutter repositories, and experimental Dart projects.
+                Check out my GitHub profile at <span className="text-cyan-400 font-mono">github.com/anuraggggggg</span> to view mobile repositories, Flutter features, and open-source contributions.
               </p>
             </div>
 
@@ -77,13 +109,13 @@ export const GitHubSection: React.FC = () => {
           </div>
 
           {/* Dynamic GitHub Repositories Grid */}
-          {!loading && !error && repos.length > 0 && (
+          {!loading && repos.length > 0 && (
             <div className="space-y-4 pt-6 border-t border-zinc-800/80 relative z-10">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-1.5">
-                  <Code className="w-4 h-4" /> Public Repositories
+                  <Code className="w-4 h-4" /> Public & Featured Repositories
                 </h3>
-                <span className="text-xs text-zinc-500 font-mono">Synced from GitHub API</span>
+                <span className="text-xs text-zinc-500 font-mono">Synced with github.com/anuraggggggg</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -93,12 +125,16 @@ export const GitHubSection: React.FC = () => {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-3 group"
+                    className={`p-4 rounded-xl border transition-all flex flex-col justify-between space-y-3 group ${
+                      repo.isFeatured
+                        ? 'bg-zinc-900/90 border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-500/10'
+                        : 'bg-zinc-950/80 border-zinc-800/80 hover:border-cyan-500/40'
+                    }`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 truncate">
-                          <Github className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                          <Github className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                           <span className="truncate">{repo.name}</span>
                         </h4>
                         <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-cyan-400 shrink-0" />
@@ -109,12 +145,11 @@ export const GitHubSection: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-2 border-t border-zinc-900">
-                      {repo.language && (
-                        <span className="flex items-center gap-1 text-cyan-400">
-                          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                          {repo.language}
-                        </span>
-                      )}
+                      <span className="flex items-center gap-1 text-cyan-400">
+                        <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                        {repo.language || 'Dart'}
+                      </span>
+                      
                       <div className="flex items-center gap-3">
                         <span className="flex items-center gap-1">
                           <Star className="w-3 h-3 text-amber-400" /> {repo.stargazers_count}

@@ -281,7 +281,7 @@ export const FlutterHeroVisual: React.FC = () => {
       <div className="absolute top-10 -right-4 sm:-right-8 bg-zinc-900/95 border border-cyan-500/40 rounded-xl p-2.5 shadow-2xl backdrop-blur-md flex items-center gap-2 z-30 hidden sm:flex">
         <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
         <span className="text-[11px] font-mono text-zinc-200">
-          State: <strong className="text-cyan-400">GetX / Provider</strong>
+          State: <strong className="text-cyan-400">GetX / Provider / BLoC</strong>
         </span>
       </div>
 
