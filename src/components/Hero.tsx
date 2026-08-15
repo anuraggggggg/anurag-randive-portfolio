@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, ArrowUpRight, Github, FileText, Mail, Smartphone } from 'lucide-react';
+import { Mail, Github, FileText, Smartphone, MapPin, ArrowUpRight } from 'lucide-react';
 import { DEVELOPER_INFO } from '../data/resumeData';
 import { FlutterHeroVisual } from './FlutterHeroVisual';
 
@@ -13,18 +13,14 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Grid Pattern Background */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-      
-      {/* Top Ambient Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-tr from-cyan-500/10 via-blue-500/10 to-purple-500/10 blur-[120px] pointer-events-none rounded-full" />
+      {/* Subtle grid pattern background for depth */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center justify-center">
+
           {/* Left Hero Content */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            
             {/* Status Badges */}
             <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5 shadow-sm">
@@ -52,15 +48,15 @@ export const Hero: React.FC = () => {
 
             {/* Subheadline / Intro */}
             <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              I’m <strong className="text-zinc-200 font-semibold">{DEVELOPER_INFO.name}</strong>, a dedicated Flutter Developer based in Mumbai, India. I specialize in architecting production-ready Android and iOS applications with reactive state management (<span className="text-cyan-400">GetX</span> & <span className="text-cyan-400">Provider</span>), robust REST APIs, real-time data synchronization, and maintainable clean code.
+              I'm <strong className="text-zinc-200 font-semibold">{DEVELOPER_INFO.name}</strong>, a dedicated Flutter Developer based in Mumbai, India. I specialize in architecting production-ready Android and iOS applications with reactive state management (<span className="text-cyan-400">GetX</span> & <span className="text-cyan-400">Provider</span>), robust REST APIs, real-time data synchronization, and maintainable clean code.
             </p>
 
-            {/* Key Skill Highlights Pills */}
-            <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-mono text-zinc-400">
+            {/* Key Skill Highlights */}
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-mono text-zinc-400">
               <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">Flutter & Dart</span>
               <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">GetX & Provider</span>
-              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">RESTful APIs & Polling</span>
-              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">PDF Generation & Payments</span>
+              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">REST APIs & Polling</span>
+              <span className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800">PDF & Payments</span>
             </div>
 
             {/* Action Buttons */}
@@ -94,7 +90,7 @@ export const Hero: React.FC = () => {
                 <span>Contact Me</span>
               </button>
 
-              {/* Download Resume / View Resume Direct */}
+              {/* Request Resume */}
               <a
                 href={`mailto:${DEVELOPER_INFO.email}?subject=Resume Request - Anurag Randive`}
                 className="px-4 py-3 rounded-xl text-zinc-400 hover:text-cyan-400 text-xs font-mono transition-colors flex items-center gap-1.5 border border-dashed border-zinc-800 hover:border-cyan-500/50"
@@ -105,26 +101,17 @@ export const Hero: React.FC = () => {
               </a>
             </div>
 
-            {/* Quick Developer Stats / Trust Banner */}
-            <div className="pt-6 border-t border-zinc-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
-              <div>
-                <div className="text-xl sm:text-2xl font-bold text-white font-mono">6+</div>
-                <div className="text-xs text-zinc-400">Production Apps</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-bold text-cyan-400 font-mono">GetX & Provider</div>
-                <div className="text-xs text-zinc-400">State Architecture</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-bold text-white font-mono">REST & Realtime</div>
-                <div className="text-xs text-zinc-400">API Integration</div>
+            {/* Professional Summary */}
+            <div className="pt-6 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+              <div className="text-sm text-zinc-400 font-normal leading-relaxed">
+                <strong className="text-cyan-400 font-medium">Flutter Specialist</strong> — Building production-grade mobile applications with clean architecture, reactive state management, and seamless API integration.
               </div>
             </div>
 
           </div>
 
-          {/* Right Interactive Visual */}
-          <div className="lg:col-span-5">
+          {/* Right Hero Visual: Authentic 3D Smartphone Frame Showcase */}
+          <div className="lg:col-span-5 flex justify-center">
             <FlutterHeroVisual />
           </div>
 
